@@ -6,12 +6,17 @@ An interactive digital logic simulator in plain HTML, CSS and JavaScript. Place 
 
 ## Screenshots
 
-Add your screenshots or a short screen recording to `screenshots/` and link them here before submitting:
+**SR latch**
 
-```md
 ![SR latch](screenshots/sr-latch.png)
+
+**Half adder**
+
 ![Half adder](screenshots/half-adder.png)
-```
+
+**Oscillators**
+
+![Oscillators](screenshots/oscillators.png)
 
 ## Run it
 
