@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GateCraft: digital logic workbench</title>
+<meta name="description" content="Place, wire and simulate logic gates in the browser. Feedback-safe, double-buffered tick engine. Vanilla JS and SVG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+<div class="shell">
+<main class="frame">
+
+  <header class="topbar">
+    <div class="brand" aria-label="GateCraft"><i class="mark" aria-hidden="true"></i>Gate<b>craft</b></div>
+    <div class="pill pill-left" role="group" aria-label="Preset circuits">
+      <button class="btn pill-title" type="button" tabindex="-1" aria-hidden="true">Presets</button>
+      <button class="btn" type="button" data-preset="half">Half adder</button>
+      <button class="btn" type="button" data-preset="sr">SR latch</button>
+      <button class="btn" type="button" data-preset="osc">Oscillators</button>
+    </div>
+
+    <div class="pill pill-center" role="group" aria-label="Simulation controls">
+      <button id="btnPlay" class="round" type="button" aria-label="Pause simulation" title="Play or pause (Space)">
+        <svg viewBox="0 0 24 24" class="ico ico-pause"><path d="M8 5v14M16 5v14" /></svg>
+        <svg viewBox="0 0 24 24" class="ico ico-play"><path d="M8 5.5v13l11-6.5z" /></svg>
+      </button>
+      <button id="btnStep" class="btn" type="button" title="Advance one tick (N)">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M6 5.5v13l9-6.5zM18 5v14"/></svg>
+        Step
+      </button>
+      <div class="seg divider">
+        <small>Tick speed</small>
+        <label class="speed"><input id="speed" type="range" min="1" max="30" value="4" aria-label="Ticks per second"><b id="speedVal">4/s</b></label>
+      </div>
+      <div class="seg divider btn-group">
+        <button id="btnUndo" class="btn icon-only" type="button" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" class="ico"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12"/></svg></button>
+        <button id="btnRedo" class="btn icon-only" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24" class="ico"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12"/></svg></button>
+      </div>
+    </div>
+
+    <div class="pill pill-right" role="group" aria-label="File">
+      <button id="btnExport" class="btn" type="button">Export JSON</button>
+      <button id="btnImport" class="btn" type="button">Import JSON</button>
+      <button id="btnClear" class="btn" type="button">Clear board</button>
+      <input id="fileInput" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Components">
+    <button class="tool" type="button" data-type="TOGGLE" title="Toggle input: click it on the board to switch 0 or 1" aria-pressed="false">IN</button>
+    <button class="tool" type="button" data-type="CLOCK"  title="Clock pulse" aria-pressed="false">CLK</button>
+    <button class="tool" type="button" data-type="AND"    title="AND gate" aria-pressed="false">AND</button>
+    <button class="tool" type="button" data-type="OR"     title="OR gate" aria-pressed="false">OR</button>
+    <button class="tool" type="button" data-type="NOT"    title="NOT gate" aria-pressed="false">NOT</button>
+    <button class="tool" type="button" data-type="XOR"    title="XOR gate" aria-pressed="false">XOR</button>
+    <button class="tool" type="button" data-type="NAND"   title="NAND gate" aria-pressed="false">NAND</button>
+    <button class="tool" type="button" data-type="NOR"    title="NOR gate" aria-pressed="false">NOR</button>
+    <button class="tool" type="button" data-type="LED"    title="LED output" aria-pressed="false">LED</button>
+  </nav>
+
+  <section class="board-wrap" aria-label="Circuit board">
+    <svg id="board" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Logic circuit workspace"></svg>
+
+    <aside class="card stats" aria-live="off">
+      <div class="big" id="tickCount">0</div>
+      <div class="cap">Ticks run</div>
+      <div class="sub"><span id="gateCount">0</span> parts, <span id="wireCount">0</span> wires</div>
+    </aside>
+
+    <aside class="card inspector" id="inspector" aria-live="polite"></aside>
+  </section>
+
+</main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
