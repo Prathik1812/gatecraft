@@ -2,7 +2,7 @@
 
 An interactive digital logic simulator in plain HTML, CSS and JavaScript. Place and wire gates on a fixed grid, run a double-buffered tick simulation, and save or load circuits as JSON. SVG rendering, no libraries, no build step.
 
-**Live site:** _add your deployed URL here_ (any static host works: Vercel, Netlify, GitHub Pages)
+**Live site:** https://gatecraft-five.vercel.app/
 
 ## Screenshots
 
